@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Thi Thử Năng Lực Số 55 Câu (40 Phút) - Bản Chuẩn</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #10b981;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #f43f5e;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    code.inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header cố định */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-inner {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid var(--warn-border);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Đồng hồ 40:00 */
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+    }
+
+    .timer-box.low-time {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+    }
+
+    .timer-box.free-mode {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+    }
+
+    .timer-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #1e1b4b;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .mini-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      transition: background 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .stats-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .stat-ok { color: var(--success); font-weight: 700; }
+    .stat-bad { color: var(--danger); font-weight: 700; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border: 1px solid #fecdd3;
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffe4e6;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* Thanh tiến độ */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-ok {
+      background: var(--success-border);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .progress-bad {
+      background: var(--danger-border);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Thanh bộ lọc & Chế độ xem */
+    .filter-bar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover {
+      background: #e2e8f0;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filter-chip.wrong-chip {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecdd3;
+    }
+
+    .filter-chip.wrong-chip.active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .view-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Bố cục nội dung */
+    .main-area {
+      padding-top: 18px;
+      padding-bottom: 36px;
+      flex: 1;
+    }
+
+    .banner {
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .card-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Thẻ trắc nghiệm */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .topic-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .q-number-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .question-prefix {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:not(:disabled):hover {
+      border-color: var(--primary);
+      background: #f5f7ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn:not(:disabled):hover .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .opt-content {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Trạng thái Đúng / Sai / Mờ */
+    .option-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+      box-shadow: 0 0 0 1px var(--success-border);
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.is-correct .opt-tag {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      box-shadow: 0 0 0 1px var(--danger-border);
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong .opt-tag {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.58;
+      background: #f8fafc;
+    }
+
+    /* Khung chú thích giải bên dưới */
+    @keyframes slideReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      animation: slideReveal 0.22s ease-out;
+    }
+
+    .explanation-box.wrong-state {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .exp-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--success);
+    }
+
+    .exp-badge.bad {
+      background: var(--danger);
+    }
+
+    .exp-source {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .exp-body {
+      font-size: 14px;
+      color: #1e293b;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* Thanh điều hướng Trước / Tiếp */
+    .card-nav-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-center {
+      text-align: center;
+    }
+
+    .nav-count {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-hint {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    /* Bảng điều hướng nhanh 1-55 */
+    .side-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      position: sticky;
+      top: 96px;
+    }
+
+    .side-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .side-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 3px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .grid-num {
+      height: 32px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: transform 0.1s;
+    }
+
+    .grid-num:hover {
+      background: #e2e8f0;
+    }
+
+    .grid-num.ok {
+      background: var(--success-border);
+      color: #fff;
+    }
+
+    .grid-num.bad {
+      background: var(--danger-border);
+      color: #fff;
+    }
+
+    .grid-num.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      font-weight: 800;
+    }
+
+    /* Danh sách toàn bộ */
+    .list-stack {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      animation: slideReveal 0.2s ease-out;
+    }
+
+    .modal-card.small {
+      max-width: 400px;
+    }
+
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .kpi-box {
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .topic-row {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+
+    .topic-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">55</div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">Đề Thi Thử Năng Lực Số (55 Câu • 40 Phút)</h1>
+              <span class="pill-tag">Chống mẹo chọn câu dài • Bẫy đề cương 1–5</span>
+            </div>
+            <p class="brand-sub">NLS B1 (9) • ATTT &amp; Đạo đức số (10) • Python (10) • Excel (9) • Word (9) • PowerPoint (8)</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div id="timer-box" class="timer-box">
+            <span>⏱</span>
+            <span id="timer-display" class="timer-text">40:00</span>
+            <button id="btn-timer-toggle" type="button" class="mini-btn">Tạm dừng</button>
+            <button id="btn-timer-reset" type="button" class="mini-btn">Đặt lại</button>
+            <button id="btn-free-mode" type="button" class="mini-btn">Tự do</button>
+          </div>
+
+          <div class="stats-box">
+            <span>Đã làm: <strong id="stat-answered">0/55</strong></span>
+            <span>|</span>
+            <span class="stat-ok">Đúng: <span id="stat-correct">0</span></span>
+            <span>|</span>
+            <span class="stat-bad">Sai: <span id="stat-wrong">0</span></span>
+          </div>
+
+          <button id="btn-shuffle" type="button" class="btn btn-outline">
+            <span id="shuffle-label">Xáo trộn câu &amp; đáp án</span>
+          </button>
+
+          <button id="btn-summary" type="button" class="btn btn-success">
+            Nộp bài / Tổng kết
+          </button>
+
+          <button id="btn-reset-all" type="button" class="btn btn-danger-soft">
+            Làm lại
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="prog-ok" class="progress-ok" style="width: 0%"></div>
+        <div id="prog-bad" class="progress-bad" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bộ lọc & Chế độ xem -->
+  <div class="container">
+    <section class="filter-bar">
+      <div class="filter-group" id="filter-group">
+        <button type="button" data-filter="ALL" class="filter-chip active">Tất cả (55)</button>
+        <button type="button" data-filter="NLS" class="filter-chip">1. NLS B1 (9)</button>
+        <button type="button" data-filter="ATTT" class="filter-chip">2. ATTT &amp; Đạo đức (10)</button>
+        <button type="button" data-filter="PYTHON" class="filter-chip">3. Python (10)</button>
+        <button type="button" data-filter="EXCEL" class="filter-chip">4. Excel (9)</button>
+        <button type="button" data-filter="WORD" class="filter-chip">5. Word (9)</button>
+        <button type="button" data-filter="PPT" class="filter-chip">6. PowerPoint (8)</button>
+        <button type="button" data-filter="UNANSWERED" class="filter-chip">Chưa làm (<span id="unanswered-count">55</span>)</button>
+        <button type="button" data-filter="WRONG" class="filter-chip wrong-chip">Câu làm sai (<span id="wrong-count">0</span>)</button>
+      </div>
+
+      <div class="view-switch">
+        <button type="button" id="btn-view-card" class="view-btn active">Từng thẻ</button>
+        <button type="button" id="btn-view-list" class="view-btn">Danh sách toàn bộ</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Khu vực nội dung chính -->
+  <main class="container main-area">
+    <div id="banner" class="banner hidden">
+      <span id="banner-text"></span>
+      <button type="button" id="banner-close" class="mini-btn">Đóng</button>
+    </div>
+
+    <!-- Chế độ 1: Từng thẻ -->
+    <div id="card-mode-wrap" class="card-layout">
+      <div>
+        <div id="single-card-slot"></div>
+        <div id="card-nav-bar" class="card-nav-bar">
+          <button type="button" id="btn-prev" class="btn btn-outline">← Câu trước</button>
+          <div class="nav-center">
+            <div id="card-counter" class="nav-count">Thẻ 1 / 55</div>
+            <div class="nav-hint">Phím A–D hoặc 1–4 để chọn nhanh • Phím ← / → để chuyển thẻ</div>
+          </div>
+          <button type="button" id="btn-next" class="btn btn-primary">Câu tiếp →</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-header">
+          <span class="side-title">Bảng số 1–55</span>
+          <div class="legend">
+            <span><i class="dot" style="background:#10b981"></i>Đúng</span>
+            <span><i class="dot" style="background:#f43f5e"></i>Sai</span>
+            <span><i class="dot" style="background:#cbd5e1"></i>Chưa</span>
+          </div>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+      </aside>
+    </div>
+
+    <!-- Chế độ 2: Danh sách toàn bộ -->
+    <div id="list-mode-wrap" class="list-stack hidden"></div>
+  </main>
+
+  <!-- Modal Tổng kết -->
+  <div id="summary-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;">Tổng Kết Kết Quả Đề Thi (55 Câu)</h2>
+          <p id="summary-sub" style="font-size:13px;color:#64748b;margin-top:2px;"></p>
+        </div>
+        <button type="button" id="summary-close" class="mini-btn">Đóng</button>
+      </div>
+
+      <div class="summary-kpis">
+        <div class="kpi-box" style="background:#eef2ff;border-color:#c7d2fe;">
+          <div class="kpi-label" style="color:#4338ca;">Điểm hệ 10</div>
+          <div id="sum-score" class="kpi-val" style="color:#312e81;">0.00</div>
+        </div>
+        <div class="kpi-box" style="background:#ecfdf5;border-color:#a7f3d0;">
+          <div class="kpi-label" style="color:#047857;">Số câu đúng</div>
+          <div id="sum-correct" class="kpi-val" style="color:#065f46;">0/55</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Đã hoàn thành</div>
+          <div id="sum-done" class="kpi-val">0/55</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Chi tiết theo 6 chuyên đề</h3>
+      <div id="summary-topics"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="summary-review-wrong" class="btn btn-danger-soft">Ôn lại câu làm sai</button>
+        <button type="button" id="summary-restart" class="btn btn-primary">Làm lại đề mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Xác nhận làm lại -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card small">
+      <h3 style="font-size:16px;font-weight:800;">Làm lại toàn bộ 55 câu?</h3>
+      <p style="font-size:13.5px;color:#475569;margin-top:6px;">
+        Toàn bộ lựa chọn hiện tại sẽ được xóa sạch và đồng hồ đặt lại về 40:00.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-outline">Hủy</button>
+        <button type="button" id="confirm-ok" class="btn btn-danger-soft">Đồng ý làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      { key: "NLS", label: "1. Tổng quan Năng lực số (B1)", source: "ĐỀ CƯƠNG 1.pdf" },
+      { key: "ATTT", label: "2. An toàn thông tin & Đạo đức số", source: "ĐỀ CƯƠNG 2.pdf" },
+      { key: "PYTHON", label: "3. Lập trình Python", source: "ĐỀ CƯƠNG 5.pdf" },
+      { key: "EXCEL", label: "4. Excel", source: "ĐỀ CƯƠNG 3.pdf" },
+      { key: "WORD", label: "5. Word", source: "ĐỀ CƯƠNG 4.pdf" },
+      { key: "PPT", label: "6. PowerPoint", source: "ĐỀ CƯƠNG 4.pdf" }
+    ];
+
+    // Bộ 55 câu hỏi chuẩn xác (đã kiểm tra cú pháp chuỗi tuyệt đối và cân bằng độ dài 4 phương án)
+    const QUESTIONS = [
+      // === 1. TỔNG QUAN NĂNG LỰC SỐ B1 (9 câu: 1-9) ===
+      {
+        id: 1,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 1.1)",
+        question: "Khái niệm nào bao quát cả khả năng đánh giá, giao tiếp, sáng tạo thông tin an toàn và phù hợp trên môi trường số?",
+        options: {
+          A: "Kỹ năng số chuyên biệt",
+          B: "Năng lực số",
+          C: "Năng lực máy tính cơ bản",
+          D: "Tự động hóa quy trình số"
+        },
+        answer: "B",
+        explanation: "Năng lực máy tính thiên về hiểu và dùng phần cứng/phần mềm; kỹ năng số là thao tác thực hiện nhiệm vụ cụ thể; chỉ Năng lực số (Digital Competence) mới bao hàm toàn diện đánh giá, giao tiếp, sáng tạo an toàn và phù hợp."
+      },
+      {
+        id: 2,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 2.3)",
+        question: "Trong khung năng lực số gồm 6 nhóm, hoạt động viết chương trình và kiểm tra giấy phép bản quyền thuộc nhóm nào?",
+        options: {
+          A: "Khai thác dữ liệu và thông tin",
+          B: "Giao tiếp và hợp tác số",
+          C: "Sáng tạo nội dung số",
+          D: "Giải quyết vấn đề kỹ thuật"
+        },
+        answer: "C",
+        explanation: "Nhóm 3 (Sáng tạo nội dung số) gồm 4 năng lực thành phần: Phát triển nội dung số, Tích hợp và tạo lập lại, Bản quyền và giấy phép, Lập trình (Programming)."
+      },
+      {
+        id: 3,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 2.5)",
+        question: "Một sinh viên nhận ra mình yếu kỹ năng lọc dữ liệu nâng cao nên lập kế hoạch tự học bổ sung. Đây là năng lực thành phần nào?",
+        options: {
+          A: "Giải quyết vấn đề kỹ thuật",
+          B: "Xác định nhu cầu công nghệ",
+          C: "Sử dụng sáng tạo công nghệ",
+          D: "Xác định khoảng trống năng lực số"
+        },
+        answer: "D",
+        explanation: "Trong nhóm 5 (Giải quyết vấn đề), việc tự đánh giá điểm yếu của bản thân và lập kế hoạch học tập bổ sung chính là 'Xác định khoảng trống năng lực số'."
+      },
+      {
+        id: 4,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 4.1–4.2)",
+        question: "Dấu vết nào sau đây thuộc dấu chân số bị động (Passive Digital Footprint) và khó kiểm soát trực tiếp hơn?",
+        options: {
+          A: "Đăng bài viết công khai",
+          B: "Gửi email trao đổi nhóm",
+          C: "Cookie theo dõi và IP",
+          D: "Điền biểu mẫu khảo sát"
+        },
+        answer: "C",
+        explanation: "Đăng bài, gửi email, điền biểu mẫu đều là dấu chân số chủ động. Địa chỉ IP, vị trí, log truy cập và tracking cookie do hệ thống thu thập tự động nên là dấu chân số bị động."
+      },
+      {
+        id: 5,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 5.2–5.3)",
+        question: "Khi đóng một ứng dụng đang chạy trên máy tính, hệ điều hành thực hiện cơ chế quản lý bộ nhớ nào sau đây?",
+        options: {
+          A: "Xóa tệp cài đặt trên SSD",
+          B: "Thu hồi vùng nhớ RAM",
+          C: "Ngắt trình điều khiển mạng",
+          D: "Khóa bộ xử lý trung tâm"
+        },
+        answer: "B",
+        explanation: "RAM chỉ lưu tạm thời dữ liệu của chương trình đang hoạt động; khi đóng ứng dụng, chức năng Quản lý bộ nhớ của hệ điều hành sẽ thu hồi vùng nhớ RAM đã cấp phát."
+      },
+      {
+        id: 6,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 6.1–6.2)",
+        question: "Thứ tự sắp xếp các loại mạng máy tính theo phạm vi địa lý tăng dần chuẩn xác trong đề cương là gì?",
+        options: {
+          A: "LAN → PAN → MAN → WAN → GAN",
+          B: "PAN → LAN → MAN → WAN → GAN",
+          C: "PAN → MAN → LAN → GAN → WAN",
+          D: "MAN → LAN → PAN → WAN → GAN"
+        },
+        answer: "B",
+        explanation: "Thứ tự tăng dần: PAN (cá nhân) → LAN (phòng/tòa nhà/trường học) → MAN (đô thị/thành phố) → WAN (tỉnh/quốc gia/khu vực) → GAN (toàn cầu)."
+      },
+      {
+        id: 7,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 6.3–6.4)",
+        question: "Trong kiến trúc mạng Star (hình sao), điều gì xảy ra nếu dây cáp nối tới một máy trạm lẻ bị đứt?",
+        options: {
+          A: "Toàn bộ mạng ngừng chạy",
+          B: "Chỉ máy trạm đó mất kết nối",
+          C: "Dữ liệu đổi sang chạy vòng",
+          D: "Thiết bị trung tâm tự tắt"
+        },
+        answer: "B",
+        explanation: "Ưu điểm của Star là lỗi ở một máy trạm/nhánh lẻ không làm ảnh hưởng các máy khác; mạng Star chỉ tê liệt toàn bộ khi thiết bị trung tâm gặp sự cố."
+      },
+      {
+        id: 8,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 7.1–7.3)",
+        question: "Trong bộ giao thức nền tảng TCP/IP của Internet, giao thức IP đảm nhiệm vai trò chính nào?",
+        options: {
+          A: "Hiển thị giao diện trang web",
+          B: "Định địa chỉ và chuyển gói tin",
+          C: "Kiểm tra virus tệp đính kèm",
+          D: "Lọc kết quả tìm kiếm PDF"
+        },
+        answer: "B",
+        explanation: "TCP hỗ trợ truyền dữ liệu tin cậy giữa các ứng dụng, còn IP (Internet Protocol) chịu trách nhiệm định địa chỉ và định tuyến chuyển các gói tin qua mạng."
+      },
+      {
+        id: 9,
+        topic: "NLS",
+        source: "ĐỀ CƯƠNG 1.pdf (Mục 8.1)",
+        question: "Cặp công cụ nào thuộc nhóm nền tảng cộng tác trực tuyến chứ không phải hệ thống quản lý học tập (LMS)?",
+        options: {
+          A: "Moodle và Canvas LMS",
+          B: "Google Workspace và Microsoft 365",
+          C: "Google Drive và ổ cứng SSD",
+          D: "BIM và trình điều khiển Driver"
+        },
+        answer: "B",
+        explanation: "Đề cương mục 9 yêu cầu phân biệt rõ LMS (quản lý bài giảng, bài tập, điểm số) với Nền tảng cộng tác trực tuyến (Google Workspace, Microsoft 365)."
+      },
+
+      // === 2. AN TOÀN THÔNG TIN & ĐẠO ĐỨC SỐ (10 câu: 10-19) ===
+      {
+        id: 10,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 11.1–11.2)",
+        question: "Việc thay họ tên sinh viên bằng mã số ẩn nhưng vẫn giữ bảng đối chiếu danh tính được gọi là gì?",
+        options: {
+          A: "Ẩn danh hóa hoàn toàn",
+          B: "Giả danh hóa",
+          C: "Tối thiểu hóa dữ liệu",
+          D: "Giới hạn thời gian lưu"
+        },
+        answer: "B",
+        explanation: "Theo mục 11.2, thay tên bằng mã có bảng đối chiếu chỉ là giả danh hóa (Pseudonymization), chưa phải ẩn danh hóa (Anonymization) vì vẫn có thể khôi phục danh tính cá nhân."
+      },
+      {
+        id: 11,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 12.1–12.2)",
+        question: "Cơ chế đăng nhập nào sau đây không được xem là xác thực hai yếu tố (2FA) đúng tiêu chuẩn?",
+        options: {
+          A: "Mật khẩu và khóa bảo mật FIDO2",
+          B: "Mật khẩu và mã TOTP trên điện thoại",
+          C: "Mật khẩu và câu hỏi bí mật",
+          D: "Mật khẩu và xác thực vân tay"
+        },
+        answer: "C",
+        explanation: "Mật khẩu và câu hỏi bí mật đều thuộc cùng một loại yếu tố 'Something You Know' (điều bạn biết), không phải hai yếu tố độc lập khác loại."
+      },
+      {
+        id: 12,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 12.2)",
+        question: "Vì sao Passkey/FIDO2 chống lừa đảo phishing hiệu quả hơn hẳn mã OTP gửi qua SMS hoặc TOTP?",
+        options: {
+          A: "Không cần kết nối Internet",
+          B: "Ràng buộc theo tên miền đăng ký",
+          C: "Tự động đổi mật khẩu mỗi ngày",
+          D: "Chặn được mọi phần mềm gián điệp"
+        },
+        answer: "B",
+        explanation: "Trình xác thực FIDO2/Passkey chỉ ký yêu cầu khớp đúng với website/dịch vụ đã đăng ký (domain-bound), nên trang web giả mạo tên miền khác sẽ không thể đánh lừa."
+      },
+      {
+        id: 13,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 12.2)",
+        question: "Khi điện thoại đột ngột mất sóng bất thường nghi do tấn công SIM Swap, thao tác ưu tiên nhất là gì?",
+        options: {
+          A: "Khởi động lại máy nhiều lần",
+          B: "Liên hệ nhà mạng khóa SIM",
+          C: "Gửi tin nhắn SMS kiểm tra",
+          D: "Xóa toàn bộ ứng dụng ngân hàng"
+        },
+        answer: "B",
+        explanation: "Kẻ gian chiếm quyền SIM/eSIM trái phép có thể nhận SMS OTP đặt lại mật khẩu; cần liên hệ ngay nhà mạng qua kênh chính thức để chặn SIM."
+      },
+      {
+        id: 14,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 13)",
+        question: "Điểm phân biệt cơ bản nhất giữa sâu máy tính (Worm) và Virus truyền thống nằm ở đặc điểm nào?",
+        options: {
+          A: "Mục đích đòi tiền chuộc",
+          B: "Khả năng tự nhân bản qua mạng",
+          C: "Cách ngụy trang phần mềm sạch",
+          D: "Cơ chế ghi lại thao tác phím"
+        },
+        answer: "B",
+        explanation: "Virus cần gắn vào tệp/chương trình chủ và chạy tệp đó để lây; Worm tự nhân bản và lan truyền qua mạng/lỗ hổng mà không nhất thiết gắn vào tệp chủ."
+      },
+      {
+        id: 15,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 14)",
+        question: "Hình thức lừa đảo dụ nạn nhân quét mã QR để dẫn tới trang đánh cắp tài khoản gọi là gì?",
+        options: {
+          A: "Smishing",
+          B: "Vishing",
+          C: "Quishing",
+          D: "Spoofing"
+        },
+        answer: "C",
+        explanation: "Quishing là lừa đảo qua mã QR; Smishing là qua tin nhắn SMS/nhắn tin; Vishing là qua cuộc gọi thoại."
+      },
+      {
+        id: 16,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 15)",
+        question: "Biểu tượng ổ khóa HTTPS trên trình duyệt web xác nhận được điều gì trong các ý dưới đây?",
+        options: {
+          A: "Website thuộc tổ chức hợp pháp",
+          B: "Dữ liệu truyền được mã hóa TLS",
+          C: "Máy chủ không chứa mã độc hại",
+          D: "Thông tin không bao giờ bị bán"
+        },
+        answer: "B",
+        explanation: "HTTPS chỉ bảo vệ bí mật và tính toàn vẹn trên đường truyền (TLS) và xác thực chứng chỉ máy chủ; các trang lừa đảo vẫn có thể đăng ký chứng chỉ HTTPS."
+      },
+      {
+        id: 17,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 15)",
+        question: "Vì sao đồng bộ đám mây (Data Synchronization) không thể thay thế sao lưu độc lập (Backup 3-2-1)?",
+        options: {
+          A: "Tốc độ đồng bộ luôn quá chậm",
+          B: "Lỗi xóa hoặc mã hóa cũng lan theo",
+          C: "Không hỗ trợ lưu tệp văn bản",
+          D: "Bắt buộc phải có ổ cứng rời"
+        },
+        answer: "B",
+        explanation: "Khi tệp gốc bị xóa nhầm hoặc bị ransomware mã hóa, cơ chế đồng bộ sẽ cập nhật ngay trạng thái hỏng đó lên đám mây; cần Offline Backup tách biệt."
+      },
+      {
+        id: 18,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 16.1–16.2)",
+        question: "Trong quy trình ứng phó sự cố an toàn thông tin, bước 'Cô lập – ngăn chặn (Containment)' yêu cầu gì?",
+        options: {
+          A: "Xóa ngay nhật ký hệ thống",
+          B: "Ngắt mạng và thu hồi phiên lạ",
+          C: "Khởi động lại máy để xóa RAM",
+          D: "Gửi thông báo xin lỗi công khai"
+        },
+        answer: "B",
+        explanation: "Cần ngắt kết nối Wi-Fi/Ethernet, ổ chia sẻ và thu hồi phiên đăng nhập từ thiết bị sạch để ngăn mã độc lan rộng, đồng thời giữ nguyên bằng chứng cho IT điều tra."
+      },
+      {
+        id: 19,
+        topic: "ATTT",
+        source: "ĐỀ CƯƠNG 2.pdf (Mục 17.1–17.2)",
+        question: "Một sinh viên diễn đạt lại (paraphrase) ý của tác giả khác bằng từ ngữ của mình nhưng không ghi nguồn. Hành vi này là gì?",
+        options: {
+          A: "Hợp lệ nếu đổi trên 50% từ",
+          B: "Đạo văn (Plagiarism)",
+          C: "Misinformation vô ý",
+          D: "Trích dẫn gián tiếp chuẩn"
+        },
+        answer: "B",
+        explanation: "Theo mục 17.2, diễn đạt lại ý tưởng của người khác bằng lời văn của mình vẫn bắt buộc phải trích dẫn nguồn (Citation); không ghi nguồn là đạo văn."
+      },
+
+      // === 3. LẬP TRÌNH PYTHON (10 câu: 20-29) ===
+      {
+        id: 20,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 1.1)",
+        question: "Kết quả lần lượt của hai biểu thức `int(-7.9)` và `bool(\"False\")` trong Python là gì?",
+        options: {
+          A: "-8 và False",
+          B: "-7 và True",
+          C: "-7 và False",
+          D: "-8 và True"
+        },
+        answer: "B",
+        explanation: "int() cắt phần thập phân về phía 0 nên int(-7.9) == -7 (khác với // làm tròn xuống). Chuỗi \"False\" có độ dài khác 0 nên bool(\"False\") == True."
+      },
+      {
+        id: 21,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 1.1)",
+        question: "Biểu thức `1 == True` và `2 == True` trong Python cho kết quả lần lượt là gì?",
+        options: {
+          A: "True và True",
+          B: "True và False",
+          C: "False và False",
+          D: "False và True"
+        },
+        answer: "B",
+        explanation: "Trong Python, kiểu bool kế thừa từ int với True == 1 và False == 0; do đó 1 == True là True, còn 2 == True là False."
+      },
+      {
+        id: 22,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 2.1)",
+        question: "Kết quả của hai biểu thức `2 ** 3 ** 2` và `-2 ** 2` lần lượt là bao nhiêu?",
+        options: {
+          A: "64 và 4",
+          B: "512 và -4",
+          C: "512 và 4",
+          D: "64 và -4"
+        },
+        answer: "B",
+        explanation: "Lũy thừa ** kết hợp từ phải sang trái: 2 ** (3 ** 2) = 2 ** 9 = 512. Dấu - một ngôi ưu tiên thấp hơn ** nên -2 ** 2 = -(2 ** 2) = -4."
+      },
+      {
+        id: 23,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 2.2)",
+        question: "Với phép chia số âm trong Python, giá trị của `7 // -2` và `7 % -2` lần lượt là gì?",
+        options: {
+          A: "-3 và 1",
+          B: "-4 và -1",
+          C: "-3 và -1",
+          D: "-4 và 1"
+        },
+        answer: "B",
+        explanation: "Phép // làm tròn xuống nên 7 // -2 = -4. Theo hệ thức a = (a // b)*b + a % b, số dư cùng dấu với b = -2: (-4)*(-2) + (-1) = 7, nên 7 % -2 = -1."
+      },
+      {
+        id: 24,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 2.3)",
+        question: "Hàm làm tròn mặc định `round(2.5)` và `round(3.5)` trong Python trả về cặp giá trị nào?",
+        options: {
+          A: "3 và 4",
+          B: "2 và 4",
+          C: "2 và 3",
+          D: "3 và 3"
+        },
+        answer: "B",
+        explanation: "Khi giá trị nằm đúng giữa hai số nguyên, round() chọn số chẵn gần nhất (round half to even): round(2.5) = 2 và round(3.5) = 4."
+      },
+      {
+        id: 25,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 3.1)",
+        question: "Sau 3 dòng: `a, b = 2, 3` rồi `a, b = b, a + b` rồi `a, b = b, a + b`, cặp `(a, b)` bằng bao nhiêu?",
+        options: {
+          A: "(3, 5)",
+          B: "(5, 8)",
+          C: "(5, 13)",
+          D: "(8, 13)"
+        },
+        answer: "B",
+        explanation: "Python tính toàn bộ vế phải bằng giá trị cũ trước khi gán đồng thời: sau lệnh 2 có (3, 5), sau lệnh 3 có (5, 8)."
+      },
+      {
+        id: 26,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 3.2–3.3)",
+        question: "Giá trị trả về của hai biểu thức `0 and 8` và `3 or 8` trong Python lần lượt là gì?",
+        options: {
+          A: "False và True",
+          B: "0 và 3",
+          C: "8 và 8",
+          D: "0 và 8"
+        },
+        answer: "B",
+        explanation: "x and y trả về x nếu x là falsy (0 and 8 → 0); x or y trả về x nếu x là truthy (3 or 8 → 3), không nhất thiết trả về bool."
+      },
+      {
+        id: 27,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 4.1–4.2)",
+        question: "Cho `a, b = 5, 2`. Đoạn `if a > 3:` (trong đó `if b > 3: kq = 1` và `else: kq = 2`) cùng `else: kq = 3` ngoài cùng in `kq` là gì?",
+        options: {
+          A: "1",
+          B: "2",
+          C: "3",
+          D: "Lỗi cú pháp"
+        },
+        answer: "B",
+        explanation: "a > 3 đúng nên đi vào khối bên trong; b > 3 (2 > 3) sai nên chạy nhánh else cùng mức thụt lề với if b > 3, gán kq = 2."
+      },
+      {
+        id: 28,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 5.2 & 6.1)",
+        question: "Với `x, s = 2, 0`, vòng lặp `while x < 16: s += x; x = x * 2 + 1` kết thúc với `(s, x)` là gì?",
+        options: {
+          A: "(7, 11)",
+          B: "(18, 23)",
+          C: "(7, 16)",
+          D: "(18, 11)"
+        },
+        answer: "B",
+        explanation: "Lượt 1: s=2, x=5. Lượt 2: s=7, x=11. Lượt 3: vì 11 < 16 vẫn đúng nên chạy tiếp s = 7 + 11 = 18, x = 11*2 + 1 = 23, rồi mới dừng."
+      },
+      {
+        id: 29,
+        topic: "PYTHON",
+        source: "ĐỀ CƯƠNG 5.pdf (Mục 6.2 & 7.2)",
+        question: "Vòng lặp `for i in range(3):` lồng `for j in range(4): if j == 2: break; dem += 1` (với `dem = 0`) in ra gì?",
+        options: {
+          A: "2",
+          B: "6",
+          C: "12",
+          D: "4"
+        },
+        answer: "B",
+        explanation: "break chỉ thoát vòng lặp gần nhất (for j). Với mỗi i trong 3 lượt (0, 1, 2), j chạy qua 0, 1 (2 lượt) rồi gặp j == 2 thoát, tổng 3 × 2 = 6."
+      },
+
+      // === 4. EXCEL (9 câu: 30-38) ===
+      {
+        id: 30,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 1.2)",
+        question: "Để chèn thêm một cột mới nằm giữa cột E và cột F trong Excel, thao tác chuẩn là gì?",
+        options: {
+          A: "Chọn tiêu đề cột E rồi Insert",
+          B: "Chọn tiêu đề cột F rồi Insert",
+          C: "Chọn ô E1 rồi nhấn phím Tab",
+          D: "Dùng Format Cells rồi chọn Text"
+        },
+        answer: "B",
+        explanation: "Trong Excel, cột mới luôn được chèn ở bên trái cột đang được chọn; do đó muốn chèn giữa E và F phải chọn tiêu đề cột F rồi nhấn Insert."
+      },
+      {
+        id: 31,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 2.2)",
+        question: "Khi sao chép công thức chứa tham chiếu `$B2` xuống 2 hàng và sang phải 1 cột, tham chiếu mới là gì?",
+        options: {
+          A: "$C4",
+          B: "$B4",
+          C: "C$2",
+          D: "$B$2"
+        },
+        answer: "B",
+        explanation: "Trong $B2, cột B có dấu $ nên cố định, còn hàng 2 không có $ nên tăng 2 thành 4, cho kết quả $B4."
+      },
+      {
+        id: 32,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 3.2)",
+        question: "Vùng dữ liệu điểm gồm `8, [ô trống], 6, 10, 4`. Nếu thay ô trống bằng số `0`, hàm `AVERAGE` thay đổi thế nào?",
+        options: {
+          A: "Giữ nguyên bằng 7",
+          B: "Giảm từ 7 xuống 5,6",
+          C: "Tăng từ 5,6 lên 7",
+          D: "Báo lỗi chia cho 0"
+        },
+        answer: "B",
+        explanation: "AVERAGE bỏ qua ô trống (28 / 4 = 7), nhưng số 0 được tính là một phần tử số hợp lệ (28 / 5 = 5,6)."
+      },
+      {
+        id: 33,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 3.2)",
+        question: "Kết quả của công thức `=ROUND(52849; -2)` và `=MAX(-9; -2; -5)` lần lượt là gì?",
+        options: {
+          A: "52850 và -9",
+          B: "52800 và -2",
+          C: "53000 và -2",
+          D: "52800 và -9"
+        },
+        answer: "B",
+        explanation: "digits = -2 làm tròn đến hàng trăm (52849 → 52800). Với các số âm, MAX trả về số âm lớn nhất (gần 0 nhất) là -2."
+      },
+      {
+        id: 34,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 3.3)",
+        question: "Lớp A có 10 SV điểm TB 8,0; lớp B có 30 SV điểm TB 6,0. Điểm trung bình chung cả 40 SV tính đúng là gì?",
+        options: {
+          A: "7,0",
+          B: "6,5",
+          C: "7,5",
+          D: "6,8"
+        },
+        answer: "B",
+        explanation: "Không lấy trung bình cộng (8+6)/2 khi quy mô nhóm khác nhau; tính theo tổng trọng số: (10×8,0 + 30×6,0) / (10 + 30) = 260 / 40 = 6,5."
+      },
+      {
+        id: 35,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 3.3 & 4.2)",
+        question: "Ô B2 chứa giá trị thật `4,96` nhưng định dạng hiển thị 1 chữ số thập phân thành `5,0`. Hàm `=IF(B2>=5;\"Đạt\";\"Trượt\")` trả về gì?",
+        options: {
+          A: "\"Đạt\"",
+          B: "\"Trượt\"",
+          C: "#VALUE!",
+          D: "\"5,0\""
+        },
+        answer: "B",
+        explanation: "Định dạng số chỉ thay đổi cách hiển thị, giá trị thật trong ô vẫn là 4,96 < 5 nên trả về \"Trượt\". Muốn xét theo số làm tròn phải dùng ROUND(B2;1)>=5."
+      },
+      {
+        id: 36,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 5.2–5.3)",
+        question: "Trong `VLOOKUP(lookup_value; table_array; col_index_num; [range_lookup])`, điều kiện bắt buộc của `table_array` là gì?",
+        options: {
+          A: "Cột kết quả ở bên trái cột dò",
+          B: "Cột trái nhất chứa giá trị dò",
+          C: "Dữ liệu luôn sắp xếp giảm dần",
+          D: "Không dùng địa chỉ tuyệt đối"
+        },
+        answer: "B",
+        explanation: "Cột ngoài cùng bên trái của table_array phải chứa lookup_value; VLOOKUP không thể tra cứu ngược sang cột nằm bên trái cột dò."
+      },
+      {
+        id: 37,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 6.1)",
+        question: "Sắp xếp đa cấp bảng (SV01: 8đ, vắng 2; SV02: 9đ, vắng 3; SV03: 9đ, vắng 1; SV04: 8đ, vắng 0) theo Điểm giảm dần rồi Vắng tăng dần:",
+        options: {
+          A: "SV02, SV03, SV01, SV04",
+          B: "SV03, SV02, SV04, SV01",
+          C: "SV03, SV02, SV01, SV04",
+          D: "SV02, SV03, SV04, SV01"
+        },
+        answer: "B",
+        explanation: "Nhóm 9 điểm xếp trước với Vắng tăng dần (SV03 vắng 1 trước SV02 vắng 3), tiếp theo nhóm 8 điểm (SV04 vắng 0 trước SV01 vắng 2)."
+      },
+      {
+        id: 38,
+        topic: "EXCEL",
+        source: "ĐỀ CƯƠNG 3.pdf (Mục 7.2)",
+        question: "Công thức `=IF(B2>=5; Đạt; Trượt)` thiếu dấu nháy kép quanh chuỗi văn bản sẽ gây ra mã lỗi nào trong Excel?",
+        options: {
+          A: "#VALUE!",
+          B: "#NAME?",
+          C: "#REF!",
+          D: "#N/A"
+        },
+        answer: "B",
+        explanation: "Excel hiểu Đạt và Trượt không có nháy kép là tên hàm hoặc tên vùng chưa khai báo nên trả về lỗi #NAME?."
+      },
+
+      // === 5. WORD (9 câu: 39-47) ===
+      {
+        id: 39,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 1.1)",
+        question: "Khổ giấy A4 rộng `21 cm`, đặt lề trái `2,5 cm`, lề phải `1,5 cm`, lề trên/dưới `2 cm`. Bề rộng vùng soạn thảo nội dung là bao nhiêu?",
+        options: {
+          A: "18,5 cm",
+          B: "17 cm",
+          C: "19 cm",
+          D: "16 cm"
+        },
+        answer: "B",
+        explanation: "Bề rộng vùng nội dung = Chiều rộng trang − lề trái − lề phải = 21 − 2,5 − 1,5 = 17 cm."
+      },
+      {
+        id: 40,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 1.2)",
+        question: "Sau khi đổi tên `Normal.dotm` thành `OldNormal.dotm` và mở lại Word, điều nào sau đây không tự động xảy ra?",
+        options: {
+          A: "Word tạo tệp mẫu mặc định mới",
+          B: "Giữ lại được bản mẫu cũ dự phòng",
+          C: "Tự sửa hết định dạng file cũ",
+          D: "Khôi phục Style chuẩn mặc định"
+        },
+        answer: "C",
+        explanation: "Theo lưu ý mục 1.2, việc đổi tên Normal.dotm không tự sửa tất cả định dạng của tài liệu cũ đã lưu và có thể cần đặt lại đơn vị Centimeters."
+      },
+      {
+        id: 41,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 2.1)",
+        question: "Khi mở bảng Styles trong Word nhưng chưa thấy `Heading 3` hiển thị, cần vào `Manage Styles` và bỏ chọn tùy chọn nào?",
+        options: {
+          A: "Update automatically",
+          B: "Show next heading when previous level is used",
+          C: "Add to the Styles gallery",
+          D: "Automatically update document styles"
+        },
+        answer: "B",
+        explanation: "Mặc định Word ẩn cấp Heading tiếp theo cho đến khi cấp trước được dùng; bỏ chọn 'Show next heading when previous level is used' để hiện ngay Heading 3."
+      },
+      {
+        id: 42,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 2.2)",
+        question: "Trong `Define New Multilevel List`, để cấp 3 hiển thị dạng `1.1.1` và tự đặt lại số sau mỗi mục cấp 2, cần đặt `Restart list after` là gì?",
+        options: {
+          A: "Level 1",
+          B: "Level 2",
+          C: "Level 3",
+          D: "Không chọn Restart"
+        },
+        answer: "B",
+        explanation: "Cấp 2 (1.1) đặt lại sau Level 1; cấp 3 (1.1.1) bao gồm số từ Level 1, 2 và đặt lại danh sách sau Level 2."
+      },
+      {
+        id: 43,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 3.1)",
+        question: "Phím tắt `Alt+F9` trong Word dùng để thực hiện thao tác kiểm tra nào trên mục lục, Caption hoặc công thức?",
+        options: {
+          A: "Cập nhật lại số trang mục lục",
+          B: "Chuyển đổi mã trường và kết quả",
+          C: "Xóa toàn bộ Caption bảng biểu",
+          D: "Tách nhanh Section Break mới"
+        },
+        answer: "B",
+        explanation: "F9 cập nhật giá trị trường, còn Alt+F9 chuyển qua lại giữa hiển thị mã trường (field code) và kết quả trường để kiểm tra tham số nhãn."
+      },
+      {
+        id: 44,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 3.2)",
+        question: "Khi tách phần mở đầu (số La Mã `i, ii`) và phần nội dung (số Ả Rập `1, 2`) bằng `Section Break`, lưu ý nào đúng về `Link to Previous`?",
+        options: {
+          A: "Tắt ở Header sẽ tự tắt ở Footer",
+          B: "Header và Footer có liên kết riêng",
+          C: "Không cần tắt nếu dùng Next Page",
+          D: "Chỉ tắt được ở trang bìa đầu tiên"
+        },
+        answer: "B",
+        explanation: "Header và Footer của mỗi Section có nút Link to Previous độc lập nhau; nếu đặt số trang ở Footer thì phải ngắt liên kết ở Footer."
+      },
+      {
+        id: 45,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 4.1)",
+        question: "Trong bảng Word, sao chép công thức `=(D3+E3+F3)/3` từ hàng 3 xuống hàng 4 rồi nhấn `F9` thì công thức sẽ tính cho hàng nào?",
+        options: {
+          A: "Tự động đổi sang hàng 4",
+          B: "Vẫn tính theo địa chỉ hàng 3",
+          C: "Tự cộng cả hàng 3 và hàng 4",
+          D: "Báo lỗi #REF! ngay lập tức"
+        },
+        answer: "B",
+        explanation: "Word dùng trường công thức tĩnh khác Excel; khi sao chép công thức có tọa độ ô cụ thể xuống hàng 4 phải sửa tay D3, E3, F3 thành D4, E4, F4 rồi mới nhấn F9."
+      },
+      {
+        id: 46,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 4.2)",
+        question: "Trong chế độ nhập tuyến tính `UnicodeMath` của Word Equation, chuỗi nào tạo ký hiệu tổng với cận dưới `i=1` và cận trên `m₁`?",
+        options: {
+          A: "\\sum[i=1..m_1]",
+          B: "\\sum_(i=1)^(m_1)",
+          C: "SUM(i=1; m_1)",
+          D: "\\sigma_{i=1}^{m1}"
+        },
+        answer: "B",
+        explanation: "Theo mục 4.2, gõ \\sum_(i=1)^(m_1) ở chế độ UnicodeMath rồi chuyển sang Professional/Build Up sẽ hiển thị ký hiệu tổng chuẩn."
+      },
+      {
+        id: 47,
+        topic: "WORD",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 4.3)",
+        question: "Trong Google Docs, khi tài liệu đang ở chế độ `Pageless` nên không chèn được Header/Footer, cần thao tác thế nào?",
+        options: {
+          A: "Mở File → Version history",
+          B: "Đổi File → Page setup → Pages",
+          C: "Bật chế độ Suggesting trên góc",
+          D: "Tải xuống định dạng .txt thuần"
+        },
+        answer: "B",
+        explanation: "Chế độ Pageless loại bỏ ngắt trang vật lý; chuyển sang Pages trong Page setup để khôi phục bố cục trang và chèn Header/Footer."
+      },
+
+      // === 6. POWERPOINT (8 câu: 48-55) ===
+      {
+        id: 48,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 5.1)",
+        question: "Một slide đang dùng đúng Theme của bài nhưng bị kéo lệch khung tiêu đề và sai cỡ chữ mẫu. Lệnh nào khôi phục nhanh mà giữ nguyên nội dung?",
+        options: {
+          A: "Đổi sang Theme khác",
+          B: "Home → Reset",
+          C: "Xóa khung và vẽ Text Box",
+          D: "Mở Presenter View"
+        },
+        answer: "B",
+        explanation: "Home → Reset đặt lại vị trí, kích thước và định dạng của các placeholder về đúng chuẩn của Layout hiện tại mà không làm mất văn bản đã nhập."
+      },
+      {
+        id: 49,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 5.2)",
+        question: "Sự khác biệt chính về hiển thị khi trình chiếu bằng `Presenter View` trên hai màn hình là gì?",
+        options: {
+          A: "Khán giả thấy cả ghi chú diễn giả",
+          B: "Diễn giả thấy ghi chú, slide kế, giờ",
+          C: "Tự động tắt mọi hiệu ứng Animation",
+          D: "Chỉ chạy được với tệp xuất .pdf"
+        },
+        answer: "B",
+        explanation: "Presenter View hiển thị màn hình điều khiển riêng cho người thuyết trình (Speaker Notes, Next Slide, Timer), trong khi khán giả chỉ thấy slide trình chiếu toàn màn hình."
+      },
+      {
+        id: 50,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 6.1)",
+        question: "Bài trình chiếu có hiệu ứng chuyển ở mọi slide; muốn tắt riêng hiệu ứng chuyển từ slide 6 sang slide 7 thì thao tác thế nào?",
+        options: {
+          A: "Chọn slide 6 → Transitions → None",
+          B: "Chọn slide 7 → Transitions → None",
+          C: "Chọn slide 7 → Apply To All",
+          D: "Chọn slide 6 → Animations → None"
+        },
+        answer: "B",
+        explanation: "Hiệu ứng Transition gắn vào slide đích (slide xuất hiện tới); do đó chọn slide 7 và đặt None (tuyệt đối không bấm Apply To All)."
+      },
+      {
+        id: 51,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 6.2)",
+        question: "Trong `Animation Pane`, khi kéo thay đổi thứ tự xuất hiện của hai mục hiệu ứng trên cùng một slide thì điều gì xảy ra?",
+        options: {
+          A: "Đối tượng tự đổi vị trí trên slide",
+          B: "Chỉ đổi trình tự chạy hiệu ứng",
+          C: "Tự động gộp nhóm hai đối tượng",
+          D: "Chuyển sang kiểu Start: On Click"
+        },
+        answer: "B",
+        explanation: "Thay đổi thứ tự trong Animation Pane chỉ điều chỉnh trình tự thời gian diễn ra hoạt ảnh, không làm thay đổi tọa độ vật lý của đối tượng trên slide."
+      },
+      {
+        id: 52,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 7.2)",
+        question: "Một bức ảnh có kích thước gốc `800 × 1200 px` được tăng chiều rộng lên `1200 px` với `Lock aspect ratio`. Chiều cao mới là bao nhiêu?",
+        options: {
+          A: "1600 px",
+          B: "1800 px",
+          C: "1400 px",
+          D: "2000 px"
+        },
+        answer: "B",
+        explanation: "Áp dụng công thức H_mới = H_cũ × W_mới / W_cũ = 1200 × 1200 / 800 = 1800 px."
+      },
+      {
+        id: 53,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 7.2)",
+        question: "Theo giấy phép sử dụng của kho ảnh Pexels được nêu trong đề cương, hành vi nào sau đây bị hạn chế?",
+        options: {
+          A: "Cắt cúp hoặc chỉnh màu ảnh",
+          B: "Ngụ ý người trong ảnh bảo chứng",
+          C: "Dùng cho slide bài tập nhóm",
+          D: "Tải ảnh miễn phí không ghi công"
+        },
+        answer: "B",
+        explanation: "Pexels cho phép dùng và chỉnh sửa miễn phí không bắt buộc ghi công, nhưng cấm sử dụng theo cách ám chỉ người hoặc thương hiệu trong ảnh ủng hộ/chứng thực sản phẩm."
+      },
+      {
+        id: 54,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 7.3)",
+        question: "Theo tiêu chí WCAG 2.2 mức AA, chữ cỡ `14 pt đậm` có tỷ lệ tương phản `3,4 : 1` được đánh giá như thế nào?",
+        options: {
+          A: "Không đạt vì dưới mức 4,5 : 1",
+          B: "Đạt chuẩn vì thuộc nhóm chữ lớn",
+          C: "Chỉ đạt nếu đổi sang cỡ 18 pt đậm",
+          D: "Không đạt vì bắt buộc mức 7 : 1"
+        },
+        answer: "B",
+        explanation: "WCAG 2.2 AA quy định chữ từ 18 pt thường hoặc 14 pt đậm trở lên thuộc nhóm chữ lớn, chỉ yêu cầu tỷ lệ tương phản tối thiểu 3 : 1 (3,4 : 1 là đạt)."
+      },
+      {
+        id: 55,
+        topic: "PPT",
+        source: "ĐỀ CƯƠNG 4.pdf (Mục 8.1)",
+        question: "Khảo sát 100 tin tuyển dụng (mỗi tin có thể yêu cầu đồng thời nhiều kỹ năng như Excel, Python, SQL). Dạng biểu đồ nào phù hợp?",
+        options: {
+          A: "Pie Chart (biểu đồ tròn)",
+          B: "Bar Chart (thanh ngang)",
+          C: "Scatter Chart (phân tán)",
+          D: "Line Chart (biểu đồ đường)"
+        },
+        answer: "B",
+        explanation: "Khi một đối tượng có thể chọn nhiều nhóm (không loại trừ nhau, tổng lượt nhắc > 100%), tuyệt đối không dùng Pie Chart mà phải dùng Bar Chart hoặc Column Chart."
+      }
+    ];
+
+    const questionMap = new Map(QUESTIONS.map(function (q) {
+      return [q.id, q];
+    }));
+
+    const state = {
+      order: QUESTIONS.map(function (q) { return q.id; }),
+      optionOrder: {},
+      answers: {},
+      filter: "ALL",
+      viewMode: "CARD",
+      currentIndex: 0,
+      shuffled: false,
+      secondsLeft: 40 * 60,
+      timerRunning: true,
+      freeMode: false,
+      timeUpShown: false
+    };
+
+    function resetOptionOrder() {
+      const map = {};
+      QUESTIONS.forEach(function (q) {
+        map[q.id] = ["A", "B", "C", "D"];
+      });
+      state.optionOrder = map;
+    }
+
+    resetOptionOrder();
+
+    function escapeAndFormat(str) {
+      const safe = String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function getTopicLabel(key) {
+      const found = TOPICS.find(function (t) { return t.key === key; });
+      return found ? found.label : key;
+    }
+
+    function getFilteredList() {
+      const ordered = state.order.map(function (id) { return questionMap.get(id); });
+      if (state.filter === "ALL") return ordered;
+      if (state.filter === "WRONG") {
+        return ordered.filter(function (q) {
+          return state.answers[q.id] && state.answers[q.id] !== q.answer;
+        });
+      }
+      if (state.filter === "UNANSWERED") {
+        return ordered.filter(function (q) {
+          return !state.answers[q.id];
+        });
+      }
+      return ordered.filter(function (q) { return q.topic === state.filter; });
+    }
+
+    function showBanner(msg) {
+      document.getElementById("banner-text").textContent = msg;
+      document.getElementById("banner").classList.remove("hidden");
+    }
+
+    function buildCardHTML(q) {
+      const chosenOrig = state.answers[q.id] || null;
+      const isAnswered = Boolean(chosenOrig);
+      const isRight = chosenOrig === q.answer;
+      const letters = ["A", "B", "C", "D"];
+      const optKeys = state.optionOrder[q.id] || ["A", "B", "C", "D"];
+      const correctDisplayLetter = letters[optKeys.indexOf(q.answer)];
+
+      const optionsHTML = optKeys.map(function (origKey, idx) {
+        const dispLetter = letters[idx];
+        let cls = "option-btn";
+        let tagHTML = "";
+
+        if (isAnswered) {
+          if (origKey === q.answer) {
+            cls += " is-correct";
+            tagHTML = '<span class="opt-tag">✓ Đúng</span>';
+          } else if (origKey === chosenOrig) {
+            cls += " is-wrong";
+            tagHTML = '<span class="opt-tag">✕ Bạn chọn</span>';
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+
+        return (
+          '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-orig="' + origKey + '"' +
+          (isAnswered ? " disabled" : "") + ">" +
+          '<span class="opt-letter">' + dispLetter + "</span>" +
+          '<span class="opt-content">' + escapeAndFormat(q.options[origKey]) + "</span>" +
+          tagHTML +
+          "</button>"
+        );
+      }).join("");
+
+      const explanationHTML = isAnswered
+        ? '<div class="explanation-box' + (isRight ? "" : " wrong-state") + '">' +
+            '<div class="exp-header">' +
+              '<div class="exp-status-wrap">' +
+                '<span class="exp-badge' + (isRight ? "" : " bad") + '">' + (isRight ? "Chính xác" : "Chưa chính xác") + "</span>" +
+                '<strong style="font-size:13.5px;">Đáp án đúng: <span style="color:#047857;">' + correctDisplayLetter + "</span></strong>" +
+              "</div>" +
+              '<span class="exp-source">Nguồn: ' + escapeAndFormat(q.source) + "</span>" +
+            "</div>" +
+            '<div class="exp-body"><strong>Chú thích giải chi tiết:</strong> ' + escapeAndFormat(q.explanation) + "</div>" +
+          "</div>"
+        : "";
+
+      return (
+        '<article class="quiz-card">' +
+          '<div class="card-meta">' +
+            '<span class="topic-badge">' + escapeAndFormat(getTopicLabel(q.topic)) + " • " + escapeAndFormat(q.source) + "</span>" +
+            '<span class="q-number-badge">Câu ' + q.id + " / 55</span>" +
+          "</div>" +
+          '<h3 class="question-text"><span class="question-prefix">Câu ' + q.id + ":</span>" + escapeAndFormat(q.question) + "</h3>" +
+          '<div class="options-list">' + optionsHTML + "</div>" +
+          explanationHTML +
+        "</article>"
+      );
+    }
+
+    function updateStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      QUESTIONS.forEach(function (q) {
+        const ans = state.answers[q.id];
+        if (ans) {
+          answered++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById("stat-answered").textContent = answered + "/55";
+      document.getElementById("stat-correct").textContent = String(correct);
+      document.getElementById("stat-wrong").textContent = String(wrong);
+      document.getElementById("wrong-count").textContent = String(wrong);
+      document.getElementById("unanswered-count").textContent = String(55 - answered);
+      document.getElementById("prog-ok").style.width = ((correct / 55) * 100) + "%";
+      document.getElementById("prog-bad").style.width = ((wrong / 55) * 100) + "%";
+    }
+
+    function renderGrid(filtered) {
+      const grid = document.getElementById("nav-grid");
+      const current = filtered[state.currentIndex];
+      grid.innerHTML = filtered.map(function (q, idx) {
+        const ans = state.answers[q.id];
+        let cls = "grid-num";
+        if (ans) cls += ans === q.answer ? " ok" : " bad";
+        if (current && current.id === q.id) cls += " current";
+        return '<button type="button" class="' + cls + '" data-nav-idx="' + idx + '">' + q.id + "</button>";
+      }).join("");
+    }
+
+    function render() {
+      updateStats();
+      const filtered = getFilteredList();
+      if (state.currentIndex >= filtered.length) {
+        state.currentIndex = Math.max(0, filtered.length - 1);
+      }
+
+      const cardWrap = document.getElementById("card-mode-wrap");
+      const listWrap = document.getElementById("list-mode-wrap");
+
+      if (state.viewMode === "CARD") {
+        cardWrap.classList.remove("hidden");
+        listWrap.classList.add("hidden");
+
+        const slot = document.getElementById("single-card-slot");
+        const navBar = document.getElementById("card-nav-bar");
+
+        if (filtered.length === 0) {
+          slot.innerHTML = '<div class="empty-state">Không có câu hỏi nào trong mục lọc hiện tại.</div>';
+          navBar.classList.add("hidden");
+          document.getElementById("nav-grid").innerHTML = "";
+          return;
+        }
+
+        navBar.classList.remove("hidden");
+        slot.innerHTML = buildCardHTML(filtered[state.currentIndex]);
+        document.getElementById("card-counter").textContent = "Thẻ " + (state.currentIndex + 1) + " / " + filtered.length;
+        document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+        document.getElementById("btn-next").disabled = state.currentIndex === filtered.length - 1;
+        renderGrid(filtered);
+      } else {
+        cardWrap.classList.add("hidden");
+        listWrap.classList.remove("hidden");
+
+        if (filtered.length === 0) {
+          listWrap.innerHTML = '<div class="empty-state">Không có câu hỏi nào trong mục lọc hiện tại.</div>';
+          return;
+        }
+        listWrap.innerHTML = filtered.map(buildCardHTML).join("");
+      }
+    }
+
+    function updateClockUI() {
+      const box = document.getElementById("timer-box");
+      const text = document.getElementById("timer-display");
+      const toggle = document.getElementById("btn-timer-toggle");
+
+      if (state.freeMode) {
+        box.className = "timer-box free-mode";
+        text.textContent = "TỰ DO";
+        toggle.classList.add("hidden");
+        return;
+      }
+
+      toggle.classList.remove("hidden");
+      text.textContent = formatClock(state.secondsLeft);
+      toggle.textContent = state.timerRunning ? "Tạm dừng" : "Tiếp tục";
+      box.className = state.secondsLeft <= 300 ? "timer-box low-time" : "timer-box";
+    }
+
+    function openSummary() {
+      let answered = 0;
+      let correct = 0;
+      QUESTIONS.forEach(function (q) {
+        if (state.answers[q.id]) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+        }
+      });
+
+      document.getElementById("sum-score").textContent = ((correct / 55) * 10).toFixed(2);
+      document.getElementById("sum-correct").textContent = correct + "/55";
+      document.getElementById("sum-done").textContent = answered + "/55";
+      document.getElementById("summary-sub").textContent = state.freeMode
+        ? "Chế độ luyện tập tự do (không giới hạn thời gian)"
+        : "Thời gian còn lại: " + formatClock(state.secondsLeft);
+
+      document.getElementById("summary-topics").innerHTML = TOPICS.map(function (t) {
+        const qs = QUESTIONS.filter(function (q) { return q.topic === t.key; });
+        const ok = qs.filter(function (q) { return state.answers[q.id] === q.answer; }).length;
+        const pct = Math.round((ok / qs.length) * 100);
+        return (
+          '<div class="topic-row">' +
+            '<div class="topic-row-top">' +
+              "<span>" + t.label + ' <span style="font-weight:400;color:#64748b;">(' + t.source + ")</span></span>" +
+              '<span style="color:#4f46e5;">' + ok + "/" + qs.length + " (" + pct + "%)</span>" +
+            "</div>" +
+            '<div class="progress-track"><div class="progress-ok" style="width:' + pct + '%;background:#4f46e5;"></div></div>' +
+          "</div>"
+        );
+      }).join("");
+
+      document.getElementById("summary-modal").classList.remove("hidden");
+    }
+
+    setInterval(function () {
+      if (state.freeMode || !state.timerRunning) return;
+      if (state.secondsLeft > 0) {
+        state.secondsLeft--;
+        updateClockUI();
+      } else if (!state.timeUpShown) {
+        state.timeUpShown = true;
+        state.timerRunning = false;
+        updateClockUI();
+        showBanner("Đã hết thời gian 40:00! Bạn vẫn có thể xem chú thích giải chi tiết hoặc kiểm tra bảng tổng kết.");
+        openSummary();
+      }
+    }, 1000);
+
+    // Sự kiện chọn đáp án & ô số
+    document.addEventListener("click", function (e) {
+      const optBtn = e.target.closest(".option-btn");
+      if (optBtn) {
+        const qid = Number(optBtn.getAttribute("data-qid"));
+        const orig = optBtn.getAttribute("data-orig");
+        if (!state.answers[qid]) {
+          state.answers[qid] = orig;
+          render();
+        }
+        return;
+      }
+
+      const navBtn = e.target.closest(".grid-num");
+      if (navBtn) {
+        state.currentIndex = Number(navBtn.getAttribute("data-nav-idx"));
+        render();
+      }
+    });
+
+    // Bộ lọc
+    document.getElementById("filter-group").addEventListener("click", function (e) {
+      const chip = e.target.closest(".filter-chip");
+      if (!chip) return;
+      state.filter = chip.getAttribute("data-filter");
+      state.currentIndex = 0;
+
+      document.querySelectorAll(".filter-chip").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      chip.classList.add("active");
+      render();
+    });
+
+    // Chuyển chế độ xem
+    document.getElementById("btn-view-card").addEventListener("click", function () {
+      state.viewMode = "CARD";
+      document.getElementById("btn-view-card").classList.add("active");
+      document.getElementById("btn-view-list").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("btn-view-list").addEventListener("click", function () {
+      state.viewMode = "LIST";
+      document.getElementById("btn-view-list").classList.add("active");
+      document.getElementById("btn-view-card").classList.remove("active");
+      render();
+    });
+
+    // Chuyển thẻ Trước / Tiếp
+    document.getElementById("btn-prev").addEventListener("click", function () {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", function () {
+      if (state.currentIndex < getFilteredList().length - 1) {
+        state.currentIndex++;
+        render();
+      }
+    });
+
+    // Phím tắt A-D, 1-4, mũi tên
+    document.addEventListener("keydown", function (e) {
+      if (state.viewMode !== "CARD") return;
+      const filtered = getFilteredList();
+      if (!filtered.length) return;
+
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+        return;
+      }
+      if (e.key === "ArrowRight" && state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        render();
+        return;
+      }
+
+      const map = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 };
+      const idx = map[e.key.toLowerCase()];
+      if (idx !== undefined) {
+        const cur = filtered[state.currentIndex];
+        if (!state.answers[cur.id]) {
+          const order = state.optionOrder[cur.id] || ["A", "B", "C", "D"];
+          state.answers[cur.id] = order[idx];
+          render();
+        }
+      }
+    });
+
+    // Xáo trộn câu & phương án
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    document.getElementById("btn-shuffle").addEventListener("click", function () {
+      if (!state.shuffled) {
+        state.order = shuffle(state.order);
+        QUESTIONS.forEach(function (q) {
+          state.optionOrder[q.id] = shuffle(["A", "B", "C", "D"]);
+        });
+        state.shuffled = true;
+        document.getElementById("shuffle-label").textContent = "Xếp thứ tự gốc";
+      } else {
+        state.order = QUESTIONS.map(function (q) { return q.id; });
+        resetOptionOrder();
+        state.shuffled = false;
+        document.getElementById("shuffle-label").textContent = "Xáo trộn câu & đáp án";
+      }
+      state.currentIndex = 0;
+      render();
+    });
+
+    // Điều khiển đồng hồ
+    document.getElementById("btn-timer-toggle").addEventListener("click", function () {
+      state.timerRunning = !state.timerRunning;
+      updateClockUI();
+    });
+
+    document.getElementById("btn-timer-reset").addEventListener("click", function () {
+      state.secondsLeft = 40 * 60;
+      state.timerRunning = true;
+      state.timeUpShown = false;
+      updateClockUI();
+    });
+
+    document.getElementById("btn-free-mode").addEventListener("click", function (e) {
+      state.freeMode = !state.freeMode;
+      e.currentTarget.textContent = state.freeMode ? "40:00" : "Tự do";
+      updateClockUI();
+    });
+
+    // Modal Tổng kết & Làm lại
+    document.getElementById("btn-summary").addEventListener("click", openSummary);
+    document.getElementById("summary-close").addEventListener("click", function () {
+      document.getElementById("summary-modal").classList.add("hidden");
+    });
+
+    document.getElementById("summary-review-wrong").addEventListener("click", function () {
+      document.getElementById("summary-modal").classList.add("hidden");
+      const wrongChip = document.querySelector('[data-filter="WRONG"]');
+      if (wrongChip) wrongChip.click();
+    });
+
+    document.getElementById("summary-restart").addEventListener("click", function () {
+      document.getElementById("summary-modal").classList.add("hidden");
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", function () {
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("confirm-cancel").addEventListener("click", function () {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    });
+
+    document.getElementById("confirm-ok").addEventListener("click", function () {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 40 * 60;
+      state.timerRunning = true;
+      state.timeUpShown = false;
+      document.getElementById("confirm-modal").classList.add("hidden");
+      document.getElementById("banner").classList.add("hidden");
+      updateClockUI();
+      render();
+    });
+
+    document.getElementById("banner-close").addEventListener("click", function () {
+      document.getElementById("banner").classList.add("hidden");
+    });
+
+    // Khởi chạy ngay lập tức
+    updateClockUI();
+    render();
+  </script>
+</body>
+</html>
